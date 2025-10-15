@@ -1,0 +1,55 @@
+.image {
+    margin: 10px;
+}
+
+.overlay {
+  position: relative;
+  opacity: 0;
+  transition: .5s ease;
+  background-color: #008CBA;
+}
+
+.card {
+    width: fit-content;
+    background: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+.card-img {
+  width: fit-content;
+}
+
+.card-img-overlay {
+    width: fit-content;
+    height: fit-content;
+    top: 40%;
+    left: 30%;
+}
+
+.card:hover {
+        transform: scale(1.05); /* Zooms in by 5% */
+  opacity: 0.5;
+}
+
+.container {
+    width: fit-content;
+    height: fit-content;
+    display: inline-block;
+    justify-content: center;
+}
+
+.container:hover .overlay {
+  opacity: 0.5;
+}
+
+.text {
+  color: white;
+  font-size: 20px;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
