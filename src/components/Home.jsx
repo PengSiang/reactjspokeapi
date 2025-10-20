@@ -10,7 +10,7 @@ const Home = () => {
         <div className="circle intro-circle-4"></div>
         <div className="tm-bg-dark content-pad">
           <h2 className="mb-4">Welcome to Astro Montion - Poke API</h2>
-          <p class="mb-4">
+          <p className="mb-4">
             This HTML template is from{" "}
             <a
               rel="sponsored"

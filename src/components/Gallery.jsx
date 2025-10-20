@@ -1,80 +1,60 @@
-import React, { useEffect } from "react";
-import "./Gallery.css";
+import React, { useEffect, useState } from "react";
+import Card from "./Card";
+import axios from "axios";
 
 const Gallery = () => {
+
+  const [data, setData] = useState([]);
+  const [gallery, setGallery] = useState([]);
+
+  useEffect(() => {
+    axios.get("https://pokeapi.co/api/v2/pokemon?offset=0&limit=8").then(response => {
+      setData(response.data);
+    })
+  }, []);
+
+  const addObjectToArray = (newObject) => {
+        setGallery((prevArray) => [...prevArray, newObject]);
+      };
+
+  useEffect(() => {
+    if(data.results){
+      setGallery([]);
+      data.results.map((item) => {
+        axios.get(item.url).then(response => {
+          addObjectToArray(response.data);
+        })
+      })
+    }
+  }, [data]);
+
+  const handleNext = () => {
+    axios.get(data.next).then(response => {
+      setData(response.data);
+    })
+  }
+  
+  const handlePrev = () => {
+    axios.get(data.previous).then(response => {
+      setData(response.data);
+    })
+  }
+  
   return (
     <li data-page-no="2" className="px-3">
       <div className="mx-auto position-relative gallery-container">
         <div className="circle intro-circle-1"></div>
         <div className="circle intro-circle-2"></div>
         <div className="mx-auto tm-border-top">
-          <div className="container">
-            <img className="image" src="img/gallery-img-01.jpg" alt="Image" />
-            <div className="overlay">
-              <div className="text">Hello World</div>
-            </div>
+          <div className="w3-bar">
+            {data.previous && <button className="w3-button w3-left w3-light-grey" onClick={handlePrev}>Prev</button>}
+            {data.next && <button className="w3-button w3-right w3-green" onClick={handleNext}>Next</button>}
           </div>
-          <div className="card">
-            <img
-              className="card-img"
-              src="img/gallery-img-02.jpg"
-              alt="Image"
-            />
-            <div className="card-img-overlay">
-              <div className="card-title">Hello World</div>
-            </div>
+          <div className="row">
+            {gallery.map((gal) => (
+              <Card name={gal.name} height={gal.height} weight={gal.weight} src={gal.sprites.front_default} />
+            ))}
           </div>
-          <img class="image" src="img/gallery-img-03.jpg" alt="Image" />
-          <img class="image" src="img/gallery-img-04.jpg" alt="Image" />
-          <img class="image" src="img/gallery-img-05.jpg" alt="Image" />
-          <img class="image" src="img/gallery-img-06.jpg" alt="Image" />
-          <img class="image" src="img/gallery-img-07.jpg" alt="Image" />
-          <img class="image" src="img/gallery-img-08.jpg" alt="Image" />
-          {/* <figure className="effect-julia item">
-            <img src="img/gallery-img-01.jpg" alt="Image" />
-            <figcaption>
-              <div>
-                <p>Julia dances in the deep dark</p>
-              </div>
-              <a href="#">View more</a>
-            </figcaption>
-          </figure>
-          <figure className="effect-julia item">
-            <img src="img/gallery-img-02.jpg" alt="Image" />
-            <figcaption>
-              <div>
-                <p>Julia dances in the deep dark</p>
-              </div>
-              <a href="#">View more</a>
-            </figcaption>
-          </figure>
-          <figure className="effect-julia item">
-            <img src="img/gallery-img-03.jpg" alt="Image" />
-            <figcaption>
-              <div>
-                <p>Julia dances in the deep dark</p>
-              </div>
-              <a href="#">View more</a>
-            </figcaption>
-          </figure>
-          <figure className="effect-julia item">
-            <img src="img/gallery-img-04.jpg" alt="Image" />
-            <figcaption>
-              <div>
-                <p>Julia dances in the deep dark</p>
-              </div>
-              <a href="#">View more</a>
-            </figcaption>
-          </figure>
-          <figure className="effect-julia item">
-            <img src="img/gallery-img-05.jpg" alt="Image" />
-            <figcaption>
-              <div>
-                <p>Julia dances in the deep dark</p>
-              </div>
-              <a href="#">View more</a>
-            </figcaption>
-          </figure> */}
         </div>
       </div>
     </li>
