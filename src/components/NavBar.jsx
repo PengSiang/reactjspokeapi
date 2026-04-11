@@ -50,6 +50,12 @@ const NavBar = () => {
                       </a>
                       <div className="circle"></div>
                     </li>
+                    <li className="nav-item">
+                      <a className="nav-link" href="/#game" data-no="4">
+                        Game
+                      </a>
+                      <div className="circle"></div>
+                    </li>
                   </ul>
                 </div>
               </nav>

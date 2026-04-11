@@ -9,6 +9,7 @@ import NavBar from "./components/NavBar";
 import VideoContainer from "./components/VideoContainer";
 import Footer from "./components/Footer";
 import About from "./components/About";
+import Game from "./components/Game";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -24,6 +25,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/about" element={<About />} />
+              <Route path="/game" element={<Game />} />
             </Routes>
           </ul>
         </div>
