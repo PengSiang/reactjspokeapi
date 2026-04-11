@@ -52,7 +52,13 @@ const NavBar = () => {
                     </li>
                     <li className="nav-item">
                       <a className="nav-link" href="/#game" data-no="4">
-                        Game
+                        Pokemon Game
+                      </a>
+                      <div className="circle"></div>
+                    </li>
+                    <li className="nav-item">
+                      <a className="nav-link" href="/#snake" data-no="5">
+                        Snake
                       </a>
                       <div className="circle"></div>
                     </li>

@@ -4,12 +4,13 @@ import viteLogo from "/vite.svg";
 // import "./App.css";
 import { Route, Routes } from "react-router-dom";
 import Home from "./components/Home";
-import Gallery from "./components/Gallery";
+import Gallery from "./components/pokemon/Gallery";
 import NavBar from "./components/NavBar";
 import VideoContainer from "./components/VideoContainer";
 import Footer from "./components/Footer";
 import About from "./components/About";
-import Game from "./components/Game";
+import Game from "./components/pokemon/Game";
+import Snake from "./components/snake/Snake";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -26,6 +27,7 @@ function App() {
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/about" element={<About />} />
               <Route path="/game" element={<Game />} />
+              <Route path="/snake" element={<Snake />} />
             </Routes>
           </ul>
         </div>
